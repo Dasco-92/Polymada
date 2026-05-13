@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚔️ La Cour des Prophètes</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Écran de connexion -->
+        <div id="login-screen" class="screen active">
+            <div class="login-box">
+                <h1>⚔️ La Cour des Prophètes</h1>
+                <p class="subtitle">"C'est pas faux, ce jeu de pronostics."</p>
+                <div class="parchment">
+                    <label>Votre nom de chevalier :</label>
+                    <input type="text" id="username-input" placeholder="Ex: Perceval" maxlength="20">
+                    <button onclick="login()" class="btn-gold">Entrer dans l'Arène</button>
+                    <p id="login-error" class="error"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="screen">
+            <header>
+                <div class="logo">⚔️ Cour des Prophètes</div>
+                <nav>
+                    <button onclick="showSection('marches')" class="nav-btn active">📜 Prophéties</button>
+                    <button onclick="showSection('parier')" class="nav-btn">🎫 Parier</button>
+                    <button onclick="showSection('creer')" class="nav-btn">✍️ Créer</button>
+                    <button onclick="showSection('classement')" class="nav-btn">🏆 Honneur</button>
+                    <button onclick="showSection('profil')" class="nav-btn">🛡️ Profil</button>
+                </nav>
+                <div class="user-info">
+                    <span id="user-name"></span>
+                    <span id="user-solde" class="solde">0 💰</span>
+                    <button onclick="logout()" class="btn-small">Quitter</button>
+                </div>
+            </header>
+
+            <main>
+                <!-- Section Marchés -->
+                <section id="sec-marches" class="section active">
+                    <h2>📜 Prophéties du Royaume</h2>
+                    <div class="stats-bar" id="stats-bar"></div>
+                    <div id="marches-list" class="cards-grid"></div>
+                </section>
+
+                <!-- Section Parier (détail) -->
+                <section id="sec-parier" class="section">
+                    <h2>🎫 Placer une Prophétie</h2>
+                    <div id="parier-detail" class="parchment">
+                        <p class="empty">Sélectionnez une prophétie dans l'onglet 📜</p>
+                    </div>
+                </section>
+
+                <!-- Section Créer -->
+                <section id="sec-creer" class="section">
+                    <h2>✍️ Créer une Prophétie</h2>
+                    <div class="parchment form-parchment">
+                        <div class="form-group">
+                            <label>Titre du duel :</label>
+                            <input type="text" id="c-titre" placeholder="PSG vs Bayern">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Issue A :</label>
+                                <input type="text" id="c-issue-a" placeholder="Victoire PSG">
+                            </div>
+                            <div class="form-group">
+                                <label>Cote A :</label>
+                                <input type="number" id="c-cote-a" value="2.0" step="0.1" min="1.1">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Issue B :</label>
+                                <input type="text" id="c-issue-b" placeholder="Victoire Bayern">
+                            </div>
+                            <div class="form-group">
+                                <label>Cote B :</label>
+                                <input type="number" id="c-cote-b" value="2.8" step="0.1" min="1.1">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Cote Nul :</label>
+                            <input type="number" id="c-cote-nul" value="3.2" step="0.1" min="1.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Source de vérité :</label>
+                            <input type="text" id="c-source" placeholder="L'Équipe, Wikipedia...">
+                        </div>
+                        <button onclick="creerMarche()" class="btn-gold">Graver dans le Parchemin</button>
+                        <p id="creer-msg" class="message"></p>
+                    </div>
+                </section>
+
+                <!-- Section Classement -->
+                <section id="sec-classement" class="section">
+                    <h2>🏆 Tableau d'Honneur du Roi</h2>
+                    <div id="classement-list" class="leaderboard"></div>
+                </section>
+
+                <!-- Section Profil -->
+                <section id="sec-profil" class="section">
+                    <h2>🛡️ Votre Blason</h2>
+                    <div class="parchment">
+                        <div class="profil-header">
+                            <div class="profil-name" id="profil-name"></div>
+                            <div class="profil-solde" id="profil-solde"></div>
+                            <div class="profil-titre" id="profil-titre"></div>
+                        </div>
+                        <h3>🎫 Paris en cours</h3>
+                        <div id="profil-paris-actifs" class="mini-list"></div>
+                        <h3>📜 Historique</h3>
+                        <div id="profil-paris-termines" class="mini-list"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/app.js"></script>
+</body>
+</html>
